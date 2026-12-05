@@ -12,7 +12,7 @@ export default function ShowCard({ show }) {
                     {show.genres.length > 0 ? show.genres.join(', ') : 'No genre'}
                 </p>
                 <p className="mb-2">
-                    {show.rating?.average ? `⭐ ${show.rating.average}` : 'No rating yet'}
+                    {show.rating?.average ? `* ${show.rating.average}` : 'No rating yet'}
                 </p>
                 <Link href={`/shows/${show.id}`} className="btn btn-outline-primary btn-sm mt-auto">
                     View details
