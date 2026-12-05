@@ -1,32 +1,25 @@
-import { Link, useLocation } from 'wouter';
+import { Route, Switch } from 'wouter';
+import Navbar from './components/Navbar';
+import HomePage from './pages/HomePage';
+import BrowsePage from './pages/BrowsePage';
+import ShowDetailsPage from './pages/ShowDetailsPage';
+import WatchlistPage from './pages/WatchlistPage';
 
-export default function Navbar() {
-  const [location] = useLocation();
-
-  const navLink = (path, label) => (
-    <li className="nav-item">
-      <Link href={path} className={`nav-link ${location === path ? 'active' : ''}`}>
-        {label}
-      </Link>
-    </li>
-  );
-
+export default function App() {
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
-      <div className="container">
-        <Link href="/" className="navbar-brand">📺 Watchlist</Link>
-        <button className="navbar-toggler" type="button"
-          data-bs-toggle="collapse" data-bs-target="#mainNav">
-          <span className="navbar-toggler-icon"></span>
-        </button>
-        <div className="collapse navbar-collapse" id="mainNav">
-          <ul className="navbar-nav ms-auto">
-            {navLink('/', 'Home')}
-            {navLink('/browse', 'Browse')}
-            {navLink('/watchlist', 'My Watchlist')}
-          </ul>
-        </div>
-      </div>
-    </nav>
+    <>
+      <Navbar />
+      <main className="container my-4">
+        <Switch>
+          <Route path="/" component={HomePage} />
+          <Route path="/browse" component={BrowsePage} />
+          <Route path="/shows/:id" component={ShowDetailsPage} />
+          <Route path="/watchlist" component={WatchlistPage} />
+          <Route>
+            <h2>404 - Page not found</h2>
+          </Route>
+        </Switch>
+      </main>
+    </>
   );
 }
