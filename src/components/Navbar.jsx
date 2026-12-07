@@ -1,7 +1,9 @@
 import { Link, useLocation } from 'wouter';
+import { useWatchlist } from '../atoms/WatchlistStore';
 
 export default function Navbar() {
   const [location] = useLocation();
+  const { watchlist } = useWatchlist();
 
   const navLink = (path, label) => (
     <li className="nav-item">
@@ -23,7 +25,9 @@ export default function Navbar() {
           <ul className="navbar-nav ms-auto">
             {navLink('/', 'Home')}
             {navLink('/browse', 'Browse')}
-            {navLink('/watchlist', 'My Watchlist')}
+            {navLink('/watchlist', (
+              <>My Watchlist <span className="badge text-bg-primary ms-1">{watchlist.length}</span></>
+            ))}
           </ul>
         </div>
       </div>
