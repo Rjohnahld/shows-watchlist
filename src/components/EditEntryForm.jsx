@@ -1,6 +1,6 @@
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-import { STATUSES } from '../stores/watchlistStore';
+import { STATUSES } from '../atoms/WatchlistStore';
 
 export default function EditEntryForm({ item, onSave, onCancel }) {
   const schema = Yup.object({
