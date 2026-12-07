@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
-import { useWatchlist, STATUSES } from '../stores/watchlistStore';
-import { useFlashMessage } from '../stores/flashMessageStore';
+import { useWatchlist, STATUSES } from '../atoms/WatchlistStore';
+import { useFlashMessage } from '../atoms/FlashMessageStore';
 import WatchlistItem from '../components/WatchlistItem';
 import EditEntryForm from '../components/EditEntryForm';
 

@@ -1,5 +1,6 @@
 import { Route, Switch } from 'wouter';
 import Navbar from './components/Navbar';
+import FlashMessage from './components/FlashMessage';
 import HomePage from './pages/HomePage';
 import BrowsePage from './pages/BrowsePage';
 import ShowDetailsPage from './pages/ShowDetailsPage';
@@ -10,6 +11,7 @@ export default function App() {
     <>
       <Navbar />
       <main className="container my-4">
+        <FlashMessage />
         <Switch>
           <Route path="/" component={HomePage} />
           <Route path="/browse" component={BrowsePage} />
