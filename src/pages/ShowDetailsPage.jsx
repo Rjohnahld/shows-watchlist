@@ -84,7 +84,7 @@ export default function ShowDetailsPage() {
 
                     {isInWatchlist(show.id) ? (
                         <Link href="/watchlist" className="btn btn-outline-success">
-                            ✓ In your watchlist
+                            In your watchlist
                         </Link>
                     ) : (
                         <button className="btn btn-success" onClick={handleAdd}>+ Add to Watchlist</button>
